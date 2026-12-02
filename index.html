@@ -18,7 +18,7 @@
 :root[data-theme="dark"]{--card:#12333b;--text:#eef5f6;--muted:#9fb9bd;--line:#1f5560;--accent:#75c044;--accent-bg:#1a4a42}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}*{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--text);font-family:"Segoe UI",Tahoma,"Noto Sans Arabic",Arial,sans-serif;line-height:1.6}
-main{max-width:1100px;margin:0 auto;padding:20px 14px 40px}
+main{max-width:1400px;margin:0 auto;padding:20px 14px 40px}
 h1{display:flex;align-items:center;gap:10px;color:#fff;font-size:20px;margin:8px 0 14px}h1 svg{width:38px;height:38px;flex:none}
 #q{width:100%;font:inherit;font-size:18px;padding:14px 16px;border:2px solid rgba(255,255,255,.25);border-radius:12px;background:var(--card);color:var(--text);outline:none}
 #q:focus{border-color:#75c044}
@@ -45,7 +45,7 @@ h1{display:flex;align-items:center;gap:10px;color:#fff;font-size:20px;margin:8px
 .t input{width:20px;height:20px;margin:0;padding:0;border:0;accent-color:var(--accent);flex:none}
 .t .n{flex:1;direction:ltr;unicode-bidi:isolate;text-align:right}
 .t .k{font-size:12px;color:var(--muted);white-space:nowrap;font-weight:400}
-.wrap{display:grid;grid-template-columns:1fr 1fr;gap:14px;direction:rtl;align-items:start}
+.wrap{display:grid;grid-template-columns:1fr 1fr .62fr;gap:14px;direction:rtl;align-items:start}
 .pane{direction:rtl;min-width:0}
 #left{display:flex;flex-direction:column;max-height:calc(100vh - 100px)}
 #lst{overflow:auto;flex:1;min-height:0}
@@ -54,14 +54,26 @@ h1{display:flex;align-items:center;gap:10px;color:#fff;font-size:20px;margin:8px
 .t{font-size:14px;gap:10px;padding:10px 12px}
 .t .k{background:var(--accent-bg);color:var(--accent);border-radius:999px;min-width:24px;text-align:center;padding:0 6px;font-size:12px;font-weight:700}
 .t:hover .k,.t.on .k{background:var(--card)}
-@media (max-width:760px){.wrap{grid-template-columns:1fr}#left{max-height:none}#lst{max-height:60vh}#right{max-height:none;overflow:visible}.rows{grid-template-columns:1fr}}
+@media (max-width:900px){.wrap{grid-template-columns:1fr}#left{max-height:none}.mc{max-height:none}#lst{max-height:60vh}#right{max-height:none;overflow:visible}.rows{grid-template-columns:1fr}}
+.mc{background:var(--card);color:var(--text);border-radius:12px;box-shadow:0 2px 8px rgba(0,0,0,.18);display:flex;flex-direction:column;max-height:calc(100vh - 100px);overflow:hidden}
+.mh{background:var(--accent-bg);color:var(--accent);font-weight:700;font-size:17px;padding:12px 14px;text-align:center;direction:ltr}
+#mixlist{overflow:auto;flex:1;min-height:0}
+.mr{display:flex;gap:8px;align-items:center;padding:8px 12px;border-top:1px solid var(--line)}
+.mr .n{flex:1;direction:ltr;unicode-bidi:isolate;text-align:right;font-size:13px}
+.mr .p{white-space:nowrap;font-weight:700;color:var(--accent);font-size:13px}
+.mr .x{border:0;background:none;color:var(--muted);cursor:pointer;font-size:16px;padding:0 2px}
+.empty2{padding:26px 14px;color:var(--muted);text-align:center;font-size:14px}
+.tot{display:flex;justify-content:space-between;align-items:center;padding:12px 14px;background:var(--accent-bg);color:var(--accent);font-size:16px;font-weight:700;border-top:2px solid var(--accent)}.tot b{font-size:20px;direction:ltr}
+.tn{font-size:12px;color:var(--muted);padding:0 14px 8px;background:var(--accent-bg)}
+.ltr{direction:ltr;unicode-bidi:isolate}
 </style>
 </head>
+
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
-  gtag('config', 'G-XJ0Q0HNWM1');
+  gtag('config', 'G-68TGS8PS9B');
 </script>
 
 <body>
@@ -74,41 +86,56 @@ h1{display:flex;align-items:center;gap:10px;color:#fff;font-size:20px;margin:8px
 <div id="lst"></div>
 </section>
 <section class="pane" id="right"><div id="sel"></div><div id="res"></div></section>
+<section class="pane" id="mix"><div class="mc"><div class="mh">Mix and Match</div><div id="mixlist"></div><div id="mixtot"></div></div></section>
 </div>
 </main>
 <script>
-const D = {"tests":["ABO GROUP & Rh.","Albumin","Alkaline Phosphatase","Apolipoprotein A1","Apolipoprotein B","AST","Bilirubin Direct","Bilirubin Total","BL. Chloride","Blood Urea","Calcium","CBC With Diff.","Cholesterol","CK Total","Coagulation profile PT INR PTT","CPK MB (CK.MB)","Creatinine","CRP","ESR","Estimated Glomerular Filtration Rate (eGFR) Profile","Estradiol","Ferritin","Folic Acid","Free PSA","FSH","Gamma GT","Glucose Tolerance Test 100gm","HDL-Cholesterol","Hemoglobin A1C Profile","Hepatitis B Surface Antigen (HBsAg)","Hepatitis C Antibody (HCV Ab)","Homa-IR","IgE","Ionized Calcium","Iron","Lactate Dehydrogenase (LDH)","LDL","LH","Lipid Profile","Lipoprotein (a)","Liver Function Test (LFT)","Magnesium","Microalbumin/Creatinine Ratio Profile","Non-Invasive Prenatal Testing (NIPT)","Parathyroid Hormone (PTH)","Phosphorus","Potassium","Prolactin","Radio Allergo Sorbent Test (RAST)","Random Blood Sugar","Renal Profile","Rheumatoid Factor","SGPT (ALT)","Sodium","T3 Free","T4 Free","Testosterone Total","TIBC (Fe)","Total Proteins","Total PSA","Triglyceride","Troponin I","TSH","Urea Breath Test","Uric Acid","Urine Analysis","Vitamin B12","Vitamin D","Zinc"],"pk":[{"a":"باقة تحاليل العناية بالشعر والبشرة والأظافر","e":"Hair, Skin & Nail Care Tests Package","p":349,"c":1,"h":1,"f":"","t":[11,21,62,67,68]},{"a":"باقة صحة العناية المتكاملة بالقلب","e":"Advanced Heart Wellness Package","p":699,"c":1,"h":0,"f":"","t":[3,4,15,38,39,50,61]},{"a":"باقة صحة البروستاتا والكلى","e":"Advanced Urology Screening Package","p":399,"c":1,"h":0,"f":"","t":[23,47,50,56,59,65]},{"a":"باقة صحة العظام والمفاصل","e":"Bone & Joints Health Package","p":299,"c":1,"h":1,"f":"","t":[10,17,18,41,51,64,66,67]},{"a":"باقة تحاليل متابعة الأمراض المزمنة","e":"Chronic Diseases Tests Package","p":333,"c":1,"h":1,"f":"","t":[5,9,10,11,16,17,18,21,28,38,49,62,64,65,67]},{"a":"باقة التحاليل الصحية للرجال التنفيذيين","e":"Executive Men's Health Test Package","p":1199,"c":1,"h":1,"f":"صيام 10-12 ساعة (مسموح بالماء)","t":[1,2,3,4,5,6,7,8,9,10,11,12,13,14,16,17,18,19,21,22,23,25,27,28,31,32,33,34,35,36,39,41,42,44,45,46,49,51,52,53,54,55,56,57,58,59,60,62,64,65,66,67,68]},{"a":"باقة التحاليل الصحية للنساء التنفيذيات","e":"Executive Women's Health Test Package","p":1199,"c":1,"h":1,"f":"صيام 10-12 ساعة (مسموح بالماء)","t":[1,2,3,4,5,6,7,9,10,11,12,13,14,16,17,18,19,20,21,22,25,27,28,31,32,33,34,35,36,37,39,41,42,44,45,46,47,49,51,52,53,54,55,56,57,58,60,62,64,65,66,67,68]},{"a":"باقة الاطمئنان على صحة الجنين","e":"Non-Invasive Prenatal Testing (NIPT) Package","p":1099,"c":1,"h":0,"f":"","t":[43]},{"a":"باقة متابعة الحمل للثلث الأول","e":"Pregnancy Package (First Trimester)","p":1499,"c":1,"h":0,"f":"","t":[0,10,11,21,28,29,30,43,49,54,55,62,66,67]},{"a":"باقة متابعة الحمل للثلث الثاني","e":"Pregnancy Package (Second Trimester)","p":399,"c":1,"h":0,"f":"","t":[11,21,26,34,49,65]},{"a":"باقة متابعة الحمل للثلث الثالث","e":"Pregnancy Package (Third Trimester)","p":399,"c":1,"h":0,"f":"","t":[5,11,16,21,26,34,49,52,65]},{"a":"باقة تحاليل جرثومة المعدة","e":"Urea Breath Test Package","p":349,"c":1,"h":0,"f":"صيام 4 ساعات","t":[63]},{"a":"باقة اختبار حساسية الطعام","e":"Wellness Card Food Sensitivity","p":499,"c":1,"h":1,"f":"","t":[48]},{"a":"باقة الصحة للإقلاع عن التدخين","e":"Wellness Card Smoking Cessation","p":399,"c":1,"h":0,"f":"","t":[11]},{"a":"باقة صحة الهرمونات الشاملة للمرأة","e":"Women's Hormonal Health Package","p":399,"c":1,"h":0,"f":"","t":[20,24,28,31,37,47,54,55,56,62]},{"a":"باقة تحليل نسبة فيتامين د","e":"Vitamin D Test Package","p":169,"c":1,"h":1,"f":"","t":[67]},{"a":"باقة التحاليل الأساسية","e":"Basic Lab Tests Package","p":222,"c":1,"h":1,"f":"","t":[5,11,12,16,28,49,64]},{"a":"باقة تحاليل المعادن والفيتامينات","e":"Minerals & Vitamins Tests Package","p":299,"c":1,"h":1,"f":"","t":[10,34,41,46,53,64,66,67]},{"a":"باقة تحاليل متابعة علاج حب الشباب","e":"Acne Treatment Lab Tests Package","p":299,"c":1,"h":1,"f":"","t":[11,12,25,40,60]},{"a":"باقة تحاليل شاملة لصحة الرجل","e":"Men's Health Tests Package","p":599,"c":1,"h":1,"f":"","t":[5,9,11,12,16,21,28,47,49,56,59,62,64,67]},{"a":"باقة تحاليل قبل استخدام إبر التخسيس","e":"Pre-Slimming Tests Package","p":299,"c":1,"h":1,"f":"","t":[5,11,16,21,28,34,62,67]},{"a":"باقة تحاليل متابعة صحة طفلك","e":"Child's Health Tests Package","p":399,"c":1,"h":1,"f":"","t":[5,10,11,16,21,34,41,45,49,62,67]},{"a":"باقة تحاليل شاملة لصحة المرأة","e":"Women's Health Tests Package","p":399,"c":1,"h":1,"f":"","t":[5,10,11,12,16,21,28,47,62,64,67]},{"a":"باقة تحاليل شاملة للرجال والنساء فوق سن الأربعين","e":"Age 40+ Health Tests Package","p":499,"c":1,"h":1,"f":"صيام 10-12 ساعة (مسموح بالماء)","t":[8,9,10,11,16,17,18,21,28,34,38,40,41,46,49,53,54,55,62,64,65,66,67]}],"gn":["تحاليل الدم العامة","الفيتامينات والمعادن والأملاح","السكر","الدهون والقلب","الكبد","الكلى والبول","الغدة والهرمونات","البروستاتا","الالتهابات والمناعة والحساسية","العدوى","الجنين"],"g":[0,4,4,3,3,4,4,4,1,5,1,0,3,3,0,3,5,8,0,5,6,0,1,7,6,4,2,3,2,9,9,2,8,1,0,3,3,6,3,3,4,1,5,10,6,1,1,6,8,2,5,8,4,1,6,6,6,0,4,7,3,3,6,9,5,5,1,1,1]};
-const q=document.getElementById("q"), sl=document.getElementById("sel"), rs=document.getElementById("res"), ls=document.getElementById("lst");
+const D = {"tests":["ABO GROUP & Rh.","Albumin","AST","Bilirubin Direct","Bilirubin Total","Calcium","CBC With Diff.","CK Total","Coagulation profile PT INR PTT","CPK MB (CK.MB)","Creatinine","Estimated Glomerular Filtration Rate (eGFR) Profile","Estradiol","Ferritin","Folic Acid","FSH","Gamma GT","Glucose Tolerance Test 100gm","Hemoglobin A1C Profile","Hepatitis B Surface Antigen (HBsAg)","Hepatitis C Antibody (HCV Ab)","Homa-IR","IgE","Ionized Calcium","Iron","LDL","LH","Lipoprotein (a)","Magnesium","Microalbumin/Creatinine Ratio Profile","Parathyroid Hormone (PTH)","Phosphorus","Potassium","Prolactin","Random Blood Sugar","Rheumatoid Factor","SGPT (ALT)","T3 Free","T4 Free","Total PSA","TSH","Uric Acid","Urine Analysis","Vitamin B12","Zinc","SHBG (Sex Hormone Binding Globulin)","Cortisol (AM)","Cortisol (PM)","Aldosterone in Urine","Growth Hormone","C-Peptide","Insulin","Insulin (Fasting)","Anti Mullerian Hormone (AMH)","Progesterone","DHEA-S","S.Calcitonin","Free Testosterone","Insulin-Like Growth Factor (Somatomedin)","AFP","CEA","CA 125 (Carcinoma Antigen)","CA 19.9 (Carcinoma Antigen)","CA 15.3 (Carcinoma Antigen)","Vitamin C (Ascorbic Acid)","Vitamin B6 (Pyridoxal Phosphate)","Vitamin B2 (Riboflavin)","Vitamin B1 (Thiamin)","Vitamin K1 (Phylloquinone)","Vitamin B3 (Nicotinamide)","Anti-Tissue Glutaminase IgA","Anti CCP","ANA","IgG","RAST Inhalation","C-Reactive Protein (CRP) High Sensitivity","HIV","Toxoplasma IgG","Toxoplasma IgM","Rubella IgG Antibody","VDRL.PRT","Syphilis Abs","Herpes Virus (HSV) I IgG","Herpes Virus (HSV) I IgM","HAV IgM","HBs Antibody","H. Pylori Antigen in Stool","H. Pylori Screening","Urea Clearance","Urine Culture","Occult Blood in Stool","Stool Analysis","Stool C/S","Fecal Immunochemical Test (FIT)","Calprotectin","Semen Analysis","D-Dimer","Sickle Cell","G6PD","Homocysteine","Troponin T Test","pro-PNP","Total Lipids (Cholesterol, Triglycerides, HDL, LDL)","S.Lipase","Amylase (Pancreatic)","Pregnancy Test","B.HCG (Quantitative)","FBS"],"pk":[{"a":"باقة تحاليل العناية بالشعر والبشرة والأظافر","e":"Hair, Skin & Nail Care Tests Package","p":349,"c":1,"h":1,"f":"","t":[6,13,40,44]},{"a":"باقة صحة العناية المتكاملة بالقلب","e":"Advanced Heart Wellness Package","p":699,"c":1,"h":0,"f":"","t":[9,27]},{"a":"باقة صحة البروستاتا والكلى","e":"Advanced Urology Screening Package","p":399,"c":1,"h":0,"f":"","t":[33,39,42]},{"a":"باقة صحة العظام والمفاصل","e":"Bone & Joints Health Package","p":299,"c":1,"h":1,"f":"","t":[5,28,35,41,43]},{"a":"باقة تحاليل متابعة الأمراض المزمنة","e":"Chronic Diseases Tests Package","p":333,"c":1,"h":1,"f":"","t":[2,5,6,10,13,18,34,40,41,42]},{"a":"باقة التحاليل الصحية للرجال التنفيذيين","e":"Executive Men's Health Test Package","p":1199,"c":1,"h":1,"f":"صيام 10-12 ساعة (مسموح بالماء)","t":[1,2,3,4,5,6,7,8,10,11,13,14,16,18,21,22,23,24,25,27,28,29,30,31,32,34,35,36,37,38,39,40,41,42,43,44]},{"a":"باقة التحاليل الصحية للنساء التنفيذيات","e":"Executive Women's Health Test Package","p":1199,"c":1,"h":1,"f":"صيام 10-12 ساعة (مسموح بالماء)","t":[1,2,3,4,5,6,7,8,10,11,12,13,14,16,18,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,40,41,42,43,44]},{"a":"باقة الاطمئنان على صحة الجنين","e":"Non-Invasive Prenatal Testing (NIPT) Package","p":1099,"c":1,"h":0,"f":"","t":[]},{"a":"باقة متابعة الحمل للثلث الأول","e":"Pregnancy Package (First Trimester)","p":1499,"c":1,"h":0,"f":"","t":[0,5,6,13,18,19,20,34,37,38,40,43]},{"a":"باقة متابعة الحمل للثلث الثاني","e":"Pregnancy Package (Second Trimester)","p":399,"c":1,"h":0,"f":"","t":[6,13,17,24,34,42]},{"a":"باقة متابعة الحمل للثلث الثالث","e":"Pregnancy Package (Third Trimester)","p":399,"c":1,"h":0,"f":"","t":[2,6,10,13,17,24,34,36,42]},{"a":"باقة تحاليل جرثومة المعدة","e":"Urea Breath Test Package","p":349,"c":1,"h":0,"f":"صيام 4 ساعات","t":[]},{"a":"باقة اختبار حساسية الطعام","e":"Wellness Card Food Sensitivity","p":499,"c":1,"h":1,"f":"","t":[]},{"a":"باقة الصحة للإقلاع عن التدخين","e":"Wellness Card Smoking Cessation","p":399,"c":1,"h":0,"f":"","t":[6]},{"a":"باقة صحة الهرمونات الشاملة للمرأة","e":"Women's Hormonal Health Package","p":399,"c":1,"h":0,"f":"","t":[12,15,18,21,26,33,37,38,40]},{"a":"باقة تحليل نسبة فيتامين د","e":"Vitamin D Test Package","p":169,"c":1,"h":1,"f":"","t":[]},{"a":"باقة التحاليل الأساسية","e":"Basic Lab Tests Package","p":222,"c":1,"h":1,"f":"","t":[2,6,10,18,34,41]},{"a":"باقة تحاليل المعادن والفيتامينات","e":"Minerals & Vitamins Tests Package","p":299,"c":1,"h":1,"f":"","t":[5,24,28,32,41,43]},{"a":"باقة تحاليل متابعة علاج حب الشباب","e":"Acne Treatment Lab Tests Package","p":299,"c":1,"h":1,"f":"","t":[6,16]},{"a":"باقة تحاليل شاملة لصحة الرجل","e":"Men's Health Tests Package","p":599,"c":1,"h":1,"f":"","t":[2,6,10,13,18,33,34,39,40,41]},{"a":"باقة تحاليل قبل استخدام إبر التخسيس","e":"Pre-Slimming Tests Package","p":299,"c":1,"h":1,"f":"","t":[2,6,10,13,18,24,40]},{"a":"باقة تحاليل متابعة صحة طفلك","e":"Child's Health Tests Package","p":399,"c":1,"h":1,"f":"","t":[2,5,6,10,13,24,28,31,34,40]},{"a":"باقة تحاليل شاملة لصحة المرأة","e":"Women's Health Tests Package","p":399,"c":1,"h":1,"f":"","t":[2,5,6,10,13,18,33,40,41]},{"a":"باقة تحاليل شاملة للرجال والنساء فوق سن الأربعين","e":"Age 40+ Health Tests Package","p":499,"c":1,"h":1,"f":"صيام 10-12 ساعة (مسموح بالماء)","t":[5,6,10,13,18,24,28,32,34,37,38,40,41,42,43]}],"gn":["تحاليل الدم العامة","الفيتامينات والمعادن والأملاح","السكر","الدهون والقلب","الكبد والبنكرياس","الكلى والبول","الغدة والهرمونات","البروستاتا","الالتهابات والمناعة والحساسية","العدوى","الحمل والجنين","الأورام","البراز والسائل المنوي"],"g":[0,4,4,4,4,1,0,3,0,3,5,5,6,0,1,6,4,2,2,9,9,2,8,1,0,3,6,3,1,5,6,1,1,6,2,8,4,6,6,7,6,5,5,1,1,6,6,6,6,6,6,6,6,6,6,6,6,6,6,11,11,11,11,11,1,1,1,1,1,1,8,8,8,8,8,8,9,9,9,9,9,9,9,9,9,9,9,9,5,5,12,12,12,12,12,12,0,0,0,0,3,3,3,4,4,10,10,2],"pr":[70,70,70,85,85,75,93,80,220,80,85,175,200,106.95,250,130,90,200,93,150,150,250,305,100,85,85,120,385,100,200,200,100,75,150,85,106,70,120,120,270,120,75,75,193,393,200,200,200,330,280,345,280,280,500,200,490,888,150,450,305,305,460,450,460,730,700,445,600,540,500,450,285,305,305,550,90,150,200,200,172.5,126.5,370,230,245,250,250,112.5,150,75,200,75,70,250,225,465,120,282.5,138,465,485,200,350,293,140,112.5,50,250,65],"uq":[0,0,0,0,0,0,1,0,0,0,1,0,0,1,0,0,0,0,1,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,1,1,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0]};
+const q=document.getElementById("q"), sl=document.getElementById("sel"), rs=document.getElementById("res"), ls=document.getElementById("lst"), ml=document.getElementById("mixlist"), mt=document.getElementById("mixtot");
 const esc=s=>s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const norm=s=>s.toLowerCase().replace(/[^a-z0-9\u0600-\u06ff]+/g," ").trim();
+const nm=i=>D.tests[i], fm=n=>String(+n.toFixed(2));
+const PC=D.tests.map((_,i)=>D.pk.filter(p=>p.t.includes(i)).length);
 let S=new Set();
 function renderRes(){
   const ids=[...S];
   if(!ids.length){sl.innerHTML="";rs.innerHTML='<div class="empty">اختار تحليل أو أكتر من القايمة، وهتظهر هنا الباقات اللي فيها</div>';return}
-  sl.innerHTML='<div class="sel"><div class="chips">'+ids.map(i=>'<button class="c" data-x="'+i+'">'+esc(D.tests[i])+' ✕</button>').join("")+'</div><button class="clr" data-clr="1">مسح الكل</button></div>';
-  const rows=D.pk.map(p=>({p,m:ids.filter(i=>p.t.includes(i))})).filter(r=>r.m.length).sort((a,b)=>b.m.length-a.m.length||a.p.p-b.p.p);
-  const full=rows.filter(r=>r.m.length===ids.length), part=rows.filter(r=>r.m.length<ids.length);
-  const card=r=>{const p=r.p,miss=ids.filter(i=>!r.m.includes(i));
+  sl.innerHTML='<div class="sel"><div class="chips">'+ids.map(i=>'<button class="c" data-x="'+i+'">'+esc(nm(i))+' ✕</button>').join("")+'</div><button class="clr" data-clr="1">مسح الكل</button></div>';
+  const inP=ids.filter(i=>PC[i]>0), noP=ids.filter(i=>!PC[i]);
+  let h=noP.length?'<div class="note">مش موجود في أي باقة: <span class="ltr">'+noP.map(i=>esc(nm(i))).join(", ")+'</span></div>':'';
+  if(!inP.length){rs.innerHTML=h;return}
+  const rows=D.pk.map(p=>({p,m:inP.filter(i=>p.t.includes(i))})).filter(r=>r.m.length).sort((a,b)=>b.m.length-a.m.length||a.p.p-b.p.p);
+  const full=rows.filter(r=>r.m.length===inP.length), part=rows.filter(r=>r.m.length<inP.length);
+  const card=r=>{const p=r.p,miss=inP.filter(i=>!r.m.includes(i));
     return '<div class="pk"><div class="top"><div><div class="an">'+esc(p.a)+'</div><div class="en">'+esc(p.e)+'</div></div><div class="pr">'+p.p+' <small>SAR</small></div></div><div class="bd">'+
-    (!miss.length&&ids.length>1?'<span class="b">✓ تشمل كل اختياراتك</span>':'')+(p.c?'<span class="b">متاح في العيادة</span>':'')+(p.h?'<span class="b">متاح منزلياً</span>':'')+(p.f?'<span class="b f">'+esc(p.f)+'</span>':'')+'</div>'+
-    (miss.length?'<div class="miss">ينقصها: <span>'+miss.map(i=>esc(D.tests[i])).join(", ")+'</span></div>':'')+'</div>'};
-  let h='<div class="note">'+(full.length?'باقات تشمل كل اختياراتك: <b>'+full.length+'</b>':'لا توجد باقة تشمل كل اختياراتك')+'</div>'+full.map(card).join("");
+    (!miss.length&&inP.length>1?'<span class="b">✓ تشمل كل اختياراتك</span>':'')+(p.c?'<span class="b">متاح في العيادة</span>':'')+(p.h?'<span class="b">متاح منزلياً</span>':'')+(p.f?'<span class="b f">'+esc(p.f)+'</span>':'')+'</div>'+
+    (miss.length?'<div class="miss">ينقصها: <span>'+miss.map(i=>esc(nm(i))).join(", ")+'</span></div>':'')+'</div>'};
+  h+='<div class="note">'+(full.length?'باقات تشمل كل اختياراتك: <b>'+full.length+'</b>':'لا توجد باقة تشمل كل اختياراتك')+'</div>'+full.map(card).join("");
   if(part.length)h+='<div class="note">'+(full.length?'باقات تشمل بعض اختياراتك:':'أقرب الباقات:')+'</div>'+part.map(card).join("");
   rs.innerHTML=h;
 }
-const PC=D.tests.map((_,i)=>D.pk.filter(p=>p.t.includes(i)).length);
+function renderMix(){
+  const ids=[...S].filter(i=>D.pr[i]!=null);
+  if(!ids.length){ml.innerHTML='<div class="empty2">اختار تحاليل وهتتجمع هنا مع السعر الإجمالي</div>';mt.innerHTML="";return}
+  let sum=0;
+  ml.innerHTML=ids.map(i=>{sum+=D.pr[i];return '<div class="mr"><span class="n">'+esc(nm(i))+'</span><span class="p">'+fm(D.pr[i])+'</span><button class="x" data-x="'+i+'" title="حذف">✕</button></div>'}).join("");
+  mt.innerHTML='<div class="tot"><span>الإجمالي ('+ids.length+')</span><b>'+fm(sum)+' SAR</b></div>';
+}
 function renderList(){
   const t=norm(q.value), w=t?t.split(" "):[];
   const m=[];D.tests.forEach((n,i)=>{const x=norm(n);if(w.every(k=>x.includes(k)))m.push(i)});
   if(!m.length){ls.innerHTML='<div class="empty">لا يوجد تحليل بهذا الاسم</div>';return}
-  const row=i=>'<label class="t'+(S.has(i)?' on':'')+'" title="موجود في '+PC[i]+' باقة"><input type="checkbox" data-i="'+i+'"'+(S.has(i)?' checked':'')+'><span class="n">'+esc(D.tests[i])+'</span><span class="k">'+PC[i]+'</span></label>';
+  const row=i=>'<label class="t'+(S.has(i)?' on':'')+'" title="موجود في '+PC[i]+' باقة"><input type="checkbox" data-i="'+i+'"'+(S.has(i)?' checked':'')+'><span class="n">'+esc(nm(i))+'</span><span class="k">'+PC[i]+'</span></label>';
   ls.innerHTML='<div class="note">علّم على تحليل أو أكتر. الرقم جنب كل تحليل هو عدد الباقات اللي فيها.</div>'+
-   D.gn.map((g,gi)=>{const it=m.filter(i=>D.g[i]===gi);return it.length?'<div class="gp"><div class="gh">'+g+'</div><div class="rows">'+it.map(row).join("")+'</div></div>':""}).join("");
+   D.gn.map((g,gi)=>{const it=m.filter(i=>D.g[i]===gi).sort((a,b)=>nm(a).toLowerCase().localeCompare(nm(b).toLowerCase()));return it.length?'<div class="gp"><div class="gh">'+g+'</div><div class="rows">'+it.map(row).join("")+'</div></div>':""}).join("");
 }
+const all=()=>{renderRes();renderMix()};
 q.addEventListener("input",renderList);
-ls.addEventListener("change",e=>{const b=e.target;if(b.dataset.i===undefined)return;const i=+b.dataset.i;b.checked?S.add(i):S.delete(i);b.closest(".t").classList.toggle("on",b.checked);renderRes()});
-sl.addEventListener("click",e=>{const c=e.target.closest("[data-x]");if(c){S.delete(+c.dataset.x);renderList();renderRes();return}if(e.target.closest("[data-clr]")){S.clear();renderList();renderRes()}});
-renderList();renderRes();
+ls.addEventListener("change",e=>{const b=e.target;if(b.dataset.i===undefined)return;const i=+b.dataset.i;b.checked?S.add(i):S.delete(i);b.closest(".t").classList.toggle("on",b.checked);all()});
+const rm=e=>{const c=e.target.closest("[data-x]");if(c){S.delete(+c.dataset.x);renderList();all();return true}};
+sl.addEventListener("click",e=>{if(rm(e))return;if(e.target.closest("[data-clr]")){S.clear();renderList();all()}});
+ml.addEventListener("click",rm);
+renderList();all();
 </script>
 </body>
 </html>
