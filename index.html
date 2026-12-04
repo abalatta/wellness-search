@@ -68,6 +68,14 @@ h1{display:flex;align-items:center;gap:10px;color:#fff;font-size:20px;margin:8px
 .t .k{margin-right:auto}
 .mxt{color:#d92d20;background:#fff;padding:0 6px;border-radius:4px;font-style:italic;font-size:11px;font-weight:700}
 .ltr{direction:ltr;unicode-bidi:isolate}
+.pk .all{display:none}.pk.open .all{display:block;margin-top:8px;padding-top:8px;border-top:1px dashed var(--line)}
+.hint{font-size:11px;color:var(--muted);margin-top:8px}
+#tip{position:fixed;visibility:hidden;opacity:0;transition:opacity .5s ease,visibility .5s;z-index:50;pointer-events:none;background:var(--card);color:var(--text);border:2px solid var(--accent);border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.35);padding:10px 12px;width:min(440px,92vw);max-height:80vh;overflow:hidden}
+.ah{font-weight:700;color:var(--accent);font-size:13px;margin-bottom:6px}
+.at{display:flex;flex-wrap:wrap;gap:5px;direction:ltr}
+.at span{font-size:12px;background:var(--accent-bg);color:var(--text);padding:2px 8px;border-radius:99px}
+.at span.sel{background:#75c044;color:#0d2b30;font-weight:700}
+#tip.show{visibility:visible;opacity:1}
 </style>
 </head>
 
@@ -77,7 +85,6 @@ h1{display:flex;align-items:center;gap:10px;color:#fff;font-size:20px;margin:8px
   gtag('js', new Date());
   gtag('config', 'G-68TGS8PS9B');
 </script>
-
 
 <body>
 <main>
@@ -99,8 +106,20 @@ const esc=s=>s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&qu
 const norm=s=>s.toLowerCase().replace(/[^a-z0-9\u0600-\u06ff]+/g," ").trim();
 const PC=D.tests.map((_,i)=>D.pk.filter(p=>p.t.includes(i)).length);
 let S=new Set();
+function pkList(p){return '<div class="ah">كل التحاليل في الباقة ('+p.t.length+')</div><div class="at">'+p.t.map(i=>'<span'+(S.has(i)?' class="sel"':'')+'>'+esc(D.tests[i])+'</span>').join("")+'</div>'}
+const tip=document.createElement("div");tip.id="tip";document.body.appendChild(tip);
+const canHover=matchMedia("(hover:hover)").matches;
+function place(e){const w=tip.offsetWidth,h=tip.offsetHeight;let x=e.clientX+16,y=e.clientY+16;if(x+w>innerWidth-8)x=Math.max(8,e.clientX-w-16);if(y+h>innerHeight-8)y=Math.max(8,innerHeight-h-8);tip.style.left=x+"px";tip.style.top=y+"px"}
+let tt=0,cur=null,lx=0,ly=0;
+const hide=()=>{clearTimeout(tt);cur=null;tip.classList.remove("show")};
+rs.addEventListener("mouseover",e=>{if(!canHover)return;const c=e.target.closest(".pk[data-k]");if(c===cur)return;hide();if(!c)return;cur=c;lx=e.clientX;ly=e.clientY;
+  tt=setTimeout(()=>{tip.innerHTML=c.querySelector(".all").innerHTML;place({clientX:lx,clientY:ly});tip.classList.add("show")},2000)});
+rs.addEventListener("mousemove",e=>{lx=e.clientX;ly=e.clientY;if(tip.classList.contains("show"))place(e)});
+rs.addEventListener("mouseleave",hide);
+rs.addEventListener("scroll",hide);
+rs.addEventListener("click",e=>{if(canHover)return;const c=e.target.closest(".pk[data-k]");if(c)c.classList.toggle("open")});
 function renderRes0(){
-  const ids=[...S];
+  hide();const ids=[...S];
   if(!ids.length){sl.innerHTML="";rs.innerHTML='<div class="empty">اختار تحليل أو أكتر من القايمة، وهتظهر هنا الباقات اللي فيها</div>';return}
   sl.innerHTML='<div class="sel"><div class="chips">'+ids.map(i=>'<button class="c" data-x="'+i+'">'+esc(D.tests[i])+' ✕</button>').join("")+'</div><button class="clr" data-clr="1">مسح الكل</button></div>';
   const inP=ids.filter(i=>PC[i]>0), noP=ids.filter(i=>!PC[i]);
@@ -109,9 +128,9 @@ function renderRes0(){
   const rows=D.pk.map(p=>({p,m:inP.filter(i=>p.t.includes(i))})).filter(r=>r.m.length).sort((a,b)=>b.m.length-a.m.length||a.p.p-b.p.p);
   const full=rows.filter(r=>r.m.length===inP.length), part=rows.filter(r=>r.m.length<inP.length);
   const card=r=>{const p=r.p,miss=inP.filter(i=>!r.m.includes(i));
-    return '<div class="pk"><div class="top"><div><div class="an">'+esc(p.a)+'</div><div class="en">'+esc(p.e)+'</div></div><div class="pr">'+p.p+' <small>SAR</small></div></div><div class="bd">'+
+    return '<div class="pk" data-k="'+D.pk.indexOf(p)+'"><div class="top"><div><div class="an">'+esc(p.a)+'</div><div class="en">'+esc(p.e)+'</div></div><div class="pr">'+p.p+' <small>SAR</small></div></div><div class="bd">'+
     (!miss.length&&inP.length>1?'<span class="b">✓ تشمل كل اختياراتك</span>':'')+(p.c?'<span class="b">متاح في العيادة</span>':'')+(p.h?'<span class="b">متاح منزلياً</span>':'')+(p.f?'<span class="b f">'+esc(p.f)+'</span>':'')+'</div>'+
-    (miss.length?'<div class="miss">ينقصها: <span>'+miss.map(i=>esc(D.tests[i])).join(", ")+'</span></div>':'')+'</div>'};
+    (miss.length?'<div class="miss">ينقصها: <span>'+miss.map(i=>esc(D.tests[i])).join(", ")+'</span></div>':'')+'<div class="hint">ℹ️ ابقَ بالماوس على الباقة ثانيتين (أو اضغط عليها) لعرض كل تحاليلها</div><div class="all">'+pkList(p)+'</div></div>'};
   h+='<div class="note">'+(full.length?'باقات تشمل كل اختياراتك: <b>'+full.length+'</b>':'لا توجد باقة تشمل كل اختياراتك')+'</div>'+full.map(card).join("");
   if(part.length)h+='<div class="note">'+(full.length?'باقات تشمل بعض اختياراتك:':'أقرب الباقات:')+'</div>'+part.map(card).join("");
   rs.innerHTML=h;
