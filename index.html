@@ -86,6 +86,7 @@ h1{display:flex;align-items:center;gap:10px;color:#fff;font-size:20px;margin:8px
   gtag('config', 'G-68TGS8PS9B');
 </script>
 
+
 <body>
 <main>
 <h1><svg viewBox="0 0 100 94" aria-hidden="true"><defs><linearGradient id="g" x1="0" x2="1" y1="0" y2="1"><stop offset=".25" stop-color="#ec1f27"/><stop offset=".25" stop-color="#a3258e"/><stop offset=".5" stop-color="#a3258e"/><stop offset=".5" stop-color="#75c044"/><stop offset=".75" stop-color="#75c044"/><stop offset=".75" stop-color="#117ec2"/></linearGradient></defs><path d="M50 90C10 60 2 35 2 25C2 10 14 2 27 2C38 2 46 8 50 16C54 8 62 2 73 2C86 2 98 10 98 25C98 35 90 60 50 90Z" fill="url(#g)"/><path transform="translate(22.5 18) scale(.55)" d="M50 90C10 60 2 35 2 25C2 10 14 2 27 2C38 2 46 8 50 16C54 8 62 2 73 2C86 2 98 10 98 25C98 35 90 60 50 90Z" fill="#fff"/></svg><span>أين أجد التحليل؟</span></h1>
@@ -107,6 +108,9 @@ const norm=s=>s.toLowerCase().replace(/[^a-z0-9\u0600-\u06ff]+/g," ").trim();
 const PC=D.tests.map((_,i)=>D.pk.filter(p=>p.t.includes(i)).length);
 let S=new Set();
 function pkList(p){return '<div class="ah">كل التحاليل في الباقة ('+p.t.length+')</div><div class="at">'+p.t.map(i=>'<span'+(S.has(i)?' class="sel"':'')+'>'+esc(D.tests[i])+'</span>').join("")+'</div>'}
+const cardHtml=(p,miss,multi)=>'<div class="pk" data-k="'+D.pk.indexOf(p)+'"><div class="top"><div><div class="an">'+esc(p.a)+'</div><div class="en">'+esc(p.e)+'</div></div><div class="pr">'+p.p+' <small>SAR</small></div></div><div class="bd">'+
+  (!miss.length&&multi?'<span class="b">✓ تشمل كل اختياراتك</span>':'')+(p.c?'<span class="b">متاح في العيادة</span>':'')+(p.h?'<span class="b">متاح منزلياً</span>':'')+(p.f?'<span class="b f">'+esc(p.f)+'</span>':'')+'</div>'+
+  (miss.length?'<div class="miss">ينقصها: <span>'+miss.map(i=>esc(D.tests[i])).join(", ")+'</span></div>':'')+'<div class="hint">ℹ️ ابقَ بالماوس على الباقة ثانيتين (أو اضغط عليها) لعرض كل تحاليلها</div><div class="all">'+pkList(p)+'</div></div>';
 const tip=document.createElement("div");tip.id="tip";document.body.appendChild(tip);
 const canHover=matchMedia("(hover:hover)").matches;
 function place(e){const w=tip.offsetWidth,h=tip.offsetHeight;let x=e.clientX+16,y=e.clientY+16;if(x+w>innerWidth-8)x=Math.max(8,e.clientX-w-16);if(y+h>innerHeight-8)y=Math.max(8,innerHeight-h-8);tip.style.left=x+"px";tip.style.top=y+"px"}
@@ -120,7 +124,7 @@ rs.addEventListener("scroll",hide);
 rs.addEventListener("click",e=>{if(canHover)return;const c=e.target.closest(".pk[data-k]");if(c)c.classList.toggle("open")});
 function renderRes0(){
   hide();const ids=[...S];
-  if(!ids.length){sl.innerHTML="";rs.innerHTML='<div class="empty">اختار تحليل أو أكتر من القايمة، وهتظهر هنا الباقات اللي فيها</div>';return}
+  if(!ids.length){sl.innerHTML="";rs.innerHTML='<div class="note">كل الباقات من الأرخص للأغلى. اختار تحليل أو أكتر لتصفية الباقات.</div>'+D.pk.map((p,k)=>({p,k})).sort((a,b)=>a.p.p-b.p.p||a.k-b.k).map(o=>cardHtml(o.p,[],false)).join("");return}
   sl.innerHTML='<div class="sel"><div class="chips">'+ids.map(i=>'<button class="c" data-x="'+i+'">'+esc(D.tests[i])+' ✕</button>').join("")+'</div><button class="clr" data-clr="1">مسح الكل</button></div>';
   const inP=ids.filter(i=>PC[i]>0), noP=ids.filter(i=>!PC[i]);
   let h=noP.length?'<div class="note">مش في أي باقة (Mix فقط): <span class="ltr">'+noP.map(i=>esc(D.tests[i])).join(", ")+'</span></div>':'';
